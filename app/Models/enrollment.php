@@ -4,17 +4,30 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class enrollment extends Model
+class Enrollment extends Model
 {
     use HasFactory;
-    public function student(){
-            return $this->belongsTo('App\Models\Student');
+
+    protected $fillable = [
+        'student_id',
+        'module_id',
+        'requirement_id',
+    ];
+
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(Student::class);
     }
-    public function module(){
-            return $this->belongsTo('App\Models\Module');
+
+    public function module(): BelongsTo
+    {
+        return $this->belongsTo(Module::class);
     }
-    public function requirement(){
-            return $this->belongsTo('App\Models\requirement');
+
+    public function requirement(): BelongsTo
+    {
+        return $this->belongsTo(Requirement::class);
     }
 }

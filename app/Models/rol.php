@@ -4,17 +4,28 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class rol extends Model
+class Rol extends Model
 {
     use HasFactory;
-        public function system_users(){
-            return $this->hasMany('App\Models\SystemUser');
+
+    protected $fillable = [
+        'name',
+    ];
+
+    public function systemUsers(): HasMany
+    {
+        return $this->hasMany(SystemUser::class);
     }
-    public function teachers(){
-            return $this->hasMany('App\Models\Teacher');
+
+    public function teachers(): HasMany
+    {
+        return $this->hasMany(Teacher::class);
     }
-    public function students(){
-            return $this->hasMany('App\Models\Student');
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
     }
 }

@@ -4,17 +4,31 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class module extends Model
+class Module extends Model
 {
     use HasFactory;
-    public function teacher(){
-            return $this->belongsTo('App\Models\Teacher');
+
+    protected $fillable = [
+        'name',
+        'description',
+        'teacher_id',
+    ];
+
+    public function teacher(): BelongsTo
+    {
+        return $this->belongsTo(Teacher::class);
     }
-    public function courses(){
-            return $this->hasMany('App\Models\Course');
+
+    public function courses(): HasMany
+    {
+        return $this->hasMany(Course::class);
     }
-    public function enrollments(){
-            return $this->hasMany('App\Models\Enrollment');
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
     }
 }

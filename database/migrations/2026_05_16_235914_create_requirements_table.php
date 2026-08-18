@@ -23,6 +23,12 @@ return new class extends Migration
             $table->string('growth_development_card', 255)->nullable();
             $table->string('conduct_certificate', 255)->nullable();
             $table->string('previous_study_certificate', 255)->nullable();
+            $table->unsignedBigInteger('enrollment_id')->nullable();
+            $table->foreign('enrollment_id')
+                ->references('id')
+                ->on('enrollments')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');   
             $table->timestamps();
         });
     }

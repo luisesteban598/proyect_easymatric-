@@ -4,13 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class requirement extends Model
+class Requirement extends Model
 {
     use HasFactory;
-    public function enrollment(){
-            return $this->hasmany('App\Models\enrollment');
+
+    protected $fillable = [
+        'description',
+    ];
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
     }
-
-
 }

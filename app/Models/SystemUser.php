@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class SystemUser extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'first_name',
+        'second_name',
+        'first_surname',
+        'second_surname',
+        'document',
+        'email',
+        'password',
+        'rol_id',
+    ];
+
+    protected $hidden = [
+        'password',
+    ];
+
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Rol::class, 'rol_id');
+    }
+}

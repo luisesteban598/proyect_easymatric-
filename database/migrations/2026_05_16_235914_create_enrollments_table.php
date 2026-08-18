@@ -29,12 +29,7 @@ return new class extends Migration
                 ->on('modules')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
-             $table->unsignedBigInteger('requirement_id')->nullable();
-            $table->foreign('requirement_id')
-                ->references('id')
-                ->on('requirements')
-                ->onDelete('cascade')
-                ->onUpdate('cascade');   
+             
             $table->timestamps();
         });
     }
